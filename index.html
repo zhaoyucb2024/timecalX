@@ -3,7 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>时间计算器 - 日期间隔天数</title>
+    <title>华侨生联考居留时间计算器_海外居住天数在线计算 - 景于行</title>
+    <meta name="description" content="华侨生联考居留时间计算器：分段填写入境和出境日期，自动累计海外居留总天数，方便对照18个月（540天）或30个月（900天）的报名居留要求。免费使用，无需注册。">
+    <link rel="canonical" href="https://time.gathq.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="景于行">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="华侨生联考居留时间计算器">
+    <meta property="og:description" content="分段填写入境和出境日期，自动累计海外居留总天数。">
+    <meta property="og:url" content="https://time.gathq.com/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "华侨生联考居留时间计算器",
+      "url": "https://time.gathq.com/",
+      "description": "分段填写入境和出境日期，自动累计海外居留总天数。",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "publisher": {"@type": "Organization", "name": "景于行", "url": "https://www.orviews.com/"}
+    }
+    </script>
     <style>
         * {
             margin: 0;
@@ -279,12 +301,26 @@
         .error.show {
             display: block;
         }
+
+        .related {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .related a {
+            color: #5568d3;
+            padding: 6px 0;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>⏰ 居留时间计算器</h1>
-        <p class="subtitle">适用于例如华侨生的居留时间统计</p>
+        <h1>华侨生联考居留时间计算器</h1>
+        <p class="subtitle">分段填写出入境日期，累计海外居留天数</p>
 
         <div class="instructions">
             <p><strong>1、</strong>根据华侨生联考招生规定，持有海外永居/长居的考生需满足考前18个月或540天居留时间；持有合法居留签证的考生需满足考前30个月或900天居留时间要求。</p>
@@ -313,6 +349,12 @@
             <div class="result-text">天</div>
             <div class="result-detail" id="resultDetail"></div>
         </div>
+
+        <nav class="related" aria-label="相关页面">
+            <a href="https://www.orviews.com/lkzx/lkzc/">报名政策解读</a>
+            <a href="https://www.score.gathq.com/">联招分数线查询</a>
+            <a href="https://www.orviews.com/xkzx/xxzy/">真题与模拟卷</a>
+        </nav>
     </div>
 
     <script>
@@ -338,11 +380,11 @@
                 </div>
                 <div class="date-inputs">
                     <div class="input-group">
-                        <label>入境日期</label>
+                        <label for="start-${rangeCounter}">入境日期</label>
                         <input type="date" id="start-${rangeCounter}" class="start-date">
                     </div>
                     <div class="input-group">
-                        <label>出境日期</label>
+                        <label for="end-${rangeCounter}">出境日期</label>
                         <input type="date" id="end-${rangeCounter}" class="end-date">
                     </div>
                 </div>
