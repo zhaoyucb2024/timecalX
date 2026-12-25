@@ -1,522 +1,483 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>华侨生联考居留时间计算器_海外居住天数在线计算 - 景于行</title>
-    <meta name="description" content="华侨生联考居留时间计算器：分段填写入境和出境日期，自动累计海外居留总天数，方便对照18个月（540天）或30个月（900天）的报名居留要求。免费使用，无需注册。">
-    <link rel="canonical" href="https://time.gathq.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="景于行">
-    <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="华侨生联考居留时间计算器">
-    <meta property="og:description" content="分段填写入境和出境日期，自动累计海外居留总天数。">
-    <meta property="og:url" content="https://time.gathq.com/">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "华侨生联考居留时间计算器",
-      "url": "https://time.gathq.com/",
-      "description": "分段填写入境和出境日期，自动累计海外居留总天数。",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Any",
-      "inLanguage": "zh-CN",
-      "isAccessibleForFree": true,
-      "publisher": {"@type": "Organization", "name": "景于行", "url": "https://www.orviews.com/"}
-    }
-    </script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#123f31">
+<title>华侨生联考居留时间计算器_540天/900天在线计算 - 景于行</title>
+<meta name="description" content="华侨生联考居留时间计算器：选择考试年份和居留身份，填写出入境日期，自动按报名前2年或5年的区间累计天数，判断是否满足18个月（540天）或30个月（900天）的居留要求。免费使用，数据不上传。">
+<link rel="canonical" href="https://time.gathq.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="景于行">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="华侨生联考居留时间计算器">
+<meta property="og:description" content="填写出入境日期，看看离540天或900天还差多少。">
+<meta property="og:url" content="https://time.gathq.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "华侨生联考居留时间计算器",
+  "url": "https://time.gathq.com/",
+  "description": "按考试年份和居留身份累计海外居留天数，判断是否满足540天或900天的报名要求。",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "publisher": {"@type": "Organization", "name": "景于行", "url": "https://www.orviews.com/"}
+}
+</script>
+<style>
+:root{
+  --paper:#f4f3ee; --card:#fff; --ink:#17201c; --ink-2:#56625c; --rule:#dcded5; --field:#8b968f;
+  --green:#123f31; --green-2:#1d5a47; --tint:#e8f0eb; --brass:#d9b872; --mint:#8fd0b4;
+  --red:#a83226; --on:#f3f1e8; --on-2:#b9cdc3;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+/* 顶部 */
+.top{background:var(--green);color:var(--on);padding:22px 0 104px}
+.brand{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.brand a{color:var(--on-2);text-decoration:none;padding:4px 0}
+.brand a:first-child{color:var(--on);font-family:var(--serif);font-size:18px;font-weight:700}
+.brand a:hover{color:#fff}
+h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,46px);line-height:1.25;font-weight:700;margin-top:44px;text-wrap:balance}
+.sub{margin-top:12px;color:var(--on-2);font-size:17px;max-width:34em}
 
-        .container {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 100%;
-        }
+/* 设置 */
+.setup{background:var(--card);border-radius:14px;margin-top:-64px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr auto;gap:18px 36px;box-shadow:0 14px 40px rgba(18,63,49,.13)}
+.setup legend,.setup .lbl{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.setup fieldset{border:0;min-width:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:block;padding:9px 16px;border:1px solid var(--rule);border-radius:8px;font-size:15px;white-space:nowrap}
+.seg label:hover span{border-color:var(--green-2)}
+.seg input:checked+span{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px}
 
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
+/* 主体 */
+.main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-size:23px;line-height:1.35}
+.hint{color:var(--ink-2);font-size:14.5px;margin-top:4px}
+.rows{list-style:none;margin-top:16px;display:grid;gap:10px}
+.row{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr 74px 44px;gap:8px 12px;align-items:end}
+.row.bad{border-color:var(--red)}
+.row label.f{display:block;font-size:13.5px;color:var(--ink-2)}
+.row input[type=date]{width:100%;min-width:0;height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:#fff;font-size:16px}
+.now{height:44px;margin-top:4px;display:flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--tint);color:var(--green);font-weight:600;font-size:15px}
+.days{height:44px;display:flex;align-items:center;justify-content:flex-end;font-size:15px;color:var(--ink-2);white-space:nowrap}
+.days b{font-size:19px;color:var(--ink);margin-right:3px}
+.del{width:44px;height:44px;border:0;background:none;border-radius:8px;color:var(--ink-2);display:grid;place-items:center}
+.del:hover{background:#f6e9e6;color:var(--red)}
+.del svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.still{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink-2);min-height:28px;width:fit-content;cursor:pointer}
+.still input{width:18px;height:18px;accent-color:var(--green)}
+.err{grid-column:1/-1;color:var(--red);font-size:14.5px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:9px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--green-2)}
+.btn.line{background:none;color:var(--green)}
+.btn.line:hover{background:var(--tint)}
+.btn.text{border-color:transparent;background:none;color:var(--ink-2);font-weight:400;padding:0 10px}
+.btn.text:hover{color:var(--red)}
+.paste{margin-top:14px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.paste label{font-weight:600;font-size:15.5px}
+.paste textarea{width:100%;min-height:120px;margin-top:10px;padding:12px;border:1px solid var(--field);border-radius:8px;resize:vertical;font-size:16px}
+.msg{font-size:14.5px;margin-top:10px;color:var(--ink-2)}
+.priv{margin-top:16px;font-size:14px;color:var(--ink-2)}
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+/* 结果 */
+.res{position:sticky;top:20px;background:var(--green);color:var(--on);border-radius:16px;padding:28px 28px 24px}
+.res h2{font-size:28px;line-height:1.35}
+.res .say{margin-top:8px;color:var(--on-2);font-size:15.5px}
+.win{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.17)}
+.win h3{font-size:15px;font-weight:600}
+.win .rg{color:var(--on-2);font-size:14px}
+.num{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.num b{font-family:Georgia,var(--serif);font-size:52px;line-height:1;font-weight:700;letter-spacing:-.01em}
+.num span{color:var(--on-2);font-size:16px}
+.num em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;color:var(--brass);text-align:right}
+.num em.ok{color:var(--mint)}
+.bar{position:relative;height:30px;margin-top:14px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--mint);min-width:2px}
+.bar i.plan{background:repeating-linear-gradient(115deg,var(--mint) 0 4px,rgba(143,208,180,.35) 4px 8px)}
+.bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--brass)}
+.tick{position:relative;height:22px;font-size:13px;color:var(--on-2)}
+.tick span{position:absolute;top:3px;white-space:nowrap}
+.tick .t{color:var(--brass)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:13.5px;color:var(--on-2)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--mint)}
+.key .k2::before{background:repeating-linear-gradient(115deg,var(--mint) 0 3px,rgba(143,208,180,.35) 3px 6px)}
+.key .k3::before{width:2px;background:var(--brass)}
+.warn{margin-top:18px;padding:12px 14px;border-radius:9px;background:rgba(217,184,114,.16);color:#f3e3bf;font-size:14.5px}
+.res .acts{margin-top:22px}
+.res .btn{background:var(--on);border-color:var(--on);color:var(--green)}
+.res .btn:hover{background:#fff}
+.res .btn.line{background:none;color:var(--on);border-color:rgba(255,255,255,.42)}
+.res .btn.line:hover{background:rgba(255,255,255,.1)}
 
-        .instructions {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px 20px;
-            margin-bottom: 25px;
-            border-radius: 8px;
-            font-size: 13px;
-            line-height: 1.8;
-            color: #856404;
-        }
+/* 说明 */
+.know{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 48px}
+.know .src{margin-top:12px;font-size:14.5px;color:var(--ink-2)}
+.know a{color:var(--green-2)}
+.qa h3{font-size:17px;margin-top:24px}
+.qa h3:first-child{margin-top:0}
+.qa p{color:var(--ink-2);margin-top:4px;max-width:42em}
+.foot{margin-top:56px;padding:24px 0 48px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14.5px;color:var(--ink-2)}
+.foot a{color:var(--green-2);text-decoration:none;padding:4px 0}
+.foot a:hover{text-decoration:underline}
+.foot span{margin-left:auto}
 
-        .instructions p {
-            margin: 8px 0;
-        }
-
-        .instructions strong {
-            color: #664d03;
-        }
-
-        .instructions a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-            border-bottom: 1px solid #667eea;
-            transition: all 0.3s;
-        }
-
-        .instructions a:hover {
-            color: #764ba2;
-            border-bottom-color: #764ba2;
-        }
-
-        .input-group {
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        input[type="date"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.3s;
-            background: #f9f9f9;
-        }
-
-        input[type="date"]:focus {
-            outline: none;
-            border-color: #667eea;
-            background: white;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        button {
-            flex: 1;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .add-btn {
-            background: #4CAF50;
-            color: white;
-        }
-
-        .add-btn:hover {
-            background: #45a049;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4);
-        }
-
-        .calculate-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .calculate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .reset-btn {
-            background: #f0f0f0;
-            color: #666;
-        }
-
-        .reset-btn:hover {
-            background: #e0e0e0;
-        }
-
-        .date-range-card {
-            background: #f9f9f9;
-            border: 2px solid #e0e0e0;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 15px;
-            position: relative;
-            transition: all 0.3s;
-        }
-
-        .date-range-card:hover {
-            border-color: #667eea;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .card-title {
-            font-weight: 600;
-            color: #667eea;
-            font-size: 16px;
-        }
-
-        .delete-btn {
-            background: #FF0000;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s;
-            white-space: nowrap;
-            width: auto;
-            max-width: 70px;
-        }
-
-        .delete-btn:hover {
-            background: #CC0000;
-            transform: scale(1.05);
-        }
-
-        .date-inputs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .date-range-result {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #e0e0e0;
-            text-align: center;
-            color: #667eea;
-            font-weight: 600;
-            display: none;
-        }
-
-        .date-range-result.show {
-            display: block;
-        }
-
-        @media (max-width: 480px) {
-            .date-inputs {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .result {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            display: none;
-            animation: fadeIn 0.5s;
-        }
-
-        .result.show {
-            display: block;
-        }
-
-        .result-number {
-            font-size: 48px;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .result-text {
-            font-size: 18px;
-            opacity: 0.9;
-        }
-
-        .result-detail {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(255, 255, 255, 0.3);
-            font-size: 14px;
-            opacity: 0.8;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .error {
-            color: #e74c3c;
-            font-size: 14px;
-            margin-top: 10px;
-            text-align: center;
-            display: none;
-        }
-
-        .error.show {
-            display: block;
-        }
-
-        .related {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px 20px;
-            margin-top: 25px;
-            font-size: 14px;
-        }
-
-        .related a {
-            color: #5568d3;
-            padding: 6px 0;
-        }
-    </style>
+/* 手机底部结果条 */
+.dock{display:none}
+@media (max-width:900px){
+  .setup{grid-template-columns:1fr}
+  .main,.know{grid-template-columns:minmax(0,1fr)}
+  .res{position:static;scroll-margin-top:12px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--green);color:var(--on);text-decoration:none;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(18,63,49,.25);font-size:15px}
+  .dock b{font-size:19px}
+  .dock span:last-child{color:var(--brass);font-weight:600;white-space:nowrap}
+  body.docked .foot{padding-bottom:96px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .top{padding-bottom:92px}
+  h1{margin-top:32px}
+  .sub{font-size:16px}
+  .setup{padding:18px 16px}
+  .seg span{padding:9px 12px}
+  .row{grid-template-columns:1fr 1fr;padding:14px}
+  .days{justify-content:flex-start;height:36px}
+  .del{height:36px;justify-self:end}
+  .row input[type=date]{padding:0 6px;font-size:15px}
+  .res{padding:24px 18px 20px}
+  .res h2{font-size:25px}
+  .num b{font-size:44px}
+  .foot span{margin-left:0;width:100%}
+}
+@media print{
+  .top,.acts,.paste,.priv,.dock,.del,.still,.know,.foot,.hint{display:none!important}
+  body{background:#fff}
+  .setup{margin:0;box-shadow:none;border:1px solid #ccc}
+  .main{display:block}
+  .res{position:static;margin-top:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .row{break-inside:avoid}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>华侨生联考居留时间计算器</h1>
-        <p class="subtitle">分段填写出入境日期，累计海外居留天数</p>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="https://www.orviews.com/">景于行</a><a href="https://www.score.gathq.com/">联招分数线查询</a></div>
+    <h1>华侨生联考居留时间计算器</h1>
+    <p class="sub">填上每次出入境的日期，就能看到在报名认可的时间段里住满了多少天，离540天或900天还差多少。</p>
+  </div>
+</header>
 
-        <div class="instructions">
-            <p><strong>1、</strong>根据华侨生联考招生规定，持有海外永居/长居的考生需满足考前18个月或540天居留时间；持有合法居留签证的考生需满足考前30个月或900天居留时间要求。</p>
-            <p><strong>2、</strong>居留时间间隔是否包含当日请参考具体规定，本计算器只计算一般情况。</p>
-            <p><strong>3、</strong>手机端点击年、月可以快速选择任意年月份。具体咨询请点击：<a href="https://www.orviews.com/" target="_blank">景于行港澳台华侨联考</a></p>
-        </div>
+<main class="wrap">
+  <form class="setup" id="setup">
+    <fieldset><legend>参加哪一年的联考</legend><div class="seg" id="years"></div></fieldset>
+    <fieldset><legend>在住在国的居留身份</legend><div class="seg">
+      <label><input type="radio" name="ch" value="A" checked><span>长期或永久居留权</span></label>
+      <label><input type="radio" name="ch" value="B"><span>合法居留满5年</span></label>
+    </div></fieldset>
+    <fieldset><legend>计算谁的时间</legend><div class="seg">
+      <label><input type="radio" name="who" value="s" checked><span>考生本人</span></label>
+      <label><input type="radio" name="who" value="p"><span>父母一方</span></label>
+    </div></fieldset>
+  </form>
 
-        <div id="dateRanges">
-            <!-- 日期段将动态添加到这里 -->
-        </div>
+  <div class="main">
+    <section aria-labelledby="in-h">
+      <h2 id="in-h">在住在国的居住时间</h2>
+      <p class="hint">每住一段填一行，中途回国或去别国就另起一行。</p>
+      <ol class="rows" id="rows"></ol>
+      <div class="acts">
+        <button type="button" class="btn" id="add">再加一段</button>
+        <button type="button" class="btn line" id="paste-open" aria-expanded="false" aria-controls="paste">批量粘贴</button>
+        <button type="button" class="btn text" id="clear">清空</button>
+      </div>
+      <div class="paste" id="paste" hidden>
+        <label for="paste-t">每行一段，先写到达日期，再写离开日期</label>
+        <textarea id="paste-t" placeholder="2025-01-08 2025-06-20&#10;2025/7/15 至 2025/12/22&#10;2026年1月5日 至今"></textarea>
+        <div class="acts"><button type="button" class="btn" id="paste-go">加入这些日期</button></div>
+        <p class="msg" id="paste-m" role="status"></p>
+      </div>
+      <p class="priv">日期只保存在你自己的浏览器里，不会上传。</p>
+    </section>
 
-        <div class="button-group">
-            <button class="add-btn" onclick="addDateRange()">➕ 新增日期段</button>
-        </div>
+    <section class="res" id="res" aria-labelledby="r-h">
+      <h2 id="r-h" aria-live="polite"></h2>
+      <p class="say" id="r-s"></p>
+      <div id="r-w"></div>
+      <div class="key" id="r-k" hidden><span>已住</span><span class="k2">计划中</span><span class="k3">今天</span></div>
+      <div id="r-n"></div>
+      <div class="acts" id="r-a" hidden>
+        <a class="btn" href="https://work.weixin.qq.com/ca/cawcde71b42a1ca465" target="_blank" rel="noopener">请老师帮忙核对</a>
+        <button type="button" class="btn line" id="copy">复制结果</button>
+        <button type="button" class="btn line" id="print">打印或存为PDF</button>
+      </div>
+    </section>
+  </div>
 
-        <div class="button-group">
-            <button class="calculate-btn" onclick="calculateTotalDays()">✓ 计算总天数</button>
-            <button class="reset-btn" onclick="resetAll()">重置全部</button>
-        </div>
-
-        <div class="error" id="error"></div>
-
-        <div class="result" id="result">
-            <div class="result-text">累计停留</div>
-            <div class="result-number" id="totalDays">0</div>
-            <div class="result-text">天</div>
-            <div class="result-detail" id="resultDetail"></div>
-        </div>
-
-        <nav class="related" aria-label="相关页面">
-            <a href="https://www.orviews.com/lkzx/lkzc/">报名政策解读</a>
-            <a href="https://www.score.gathq.com/">联招分数线查询</a>
-            <a href="https://www.orviews.com/xkzx/xxzy/">真题与模拟卷</a>
-        </nav>
+  <section class="know" aria-labelledby="k-h">
+    <div>
+      <h2 id="k-h">居留时间怎么算</h2>
+      <p class="src">依据广东省教育考试院公布的<a href="https://eea.gd.gov.cn/lhzs/content/post_4845209.html" target="_blank" rel="noopener">2026年全国联招简章</a>整理。简章每年更新，最终以当年公布的内容和报名点审核为准。</p>
     </div>
+    <div class="qa">
+      <h3>540天和900天分别适用于谁？</h3>
+      <p>考生本人和父母一方都有住在国长期或永久居留权的，两年内要累计住满18个月，也就是540天。没有长期或永久居留权、但已连续5年以上合法居留的，五年内要累计住满30个月，也就是900天。简章规定1个月按30天计算。</p>
+      <h3>为什么考生要看两个时间段？</h3>
+      <p>简章有两处要求：一处按连续的自然年计算，考生和父母一方都要满足；另一处是“报名前2年”或“报名前5年”，只针对考生本人。以2026年联考为例，报名前2年指2024年4月1日至2026年3月31日。计算器会把两段都算出来。</p>
+      <h3>一定要连续住满吗？</h3>
+      <p>天数是累计的，中途可以离开，把每段居住时间加起来即可。合法居留身份则要保持连续。</p>
+      <h3>到达和离开当天算不算？</h3>
+      <p>简章没有写明。计算器把到达和离开当天都算作居住日；如果不算离开当天就不够，会特别提醒你。天数刚好在线上时，建议多住几天留出余量。</p>
+      <h3>在国外留学的时间算吗？</h3>
+      <p>不算。简章规定，中国公民出国留学期间，或因公务出国工作期间，都不视为华侨。</p>
+    </div>
+  </section>
 
-    <script>
-        let rangeCounter = 0;
+  <footer class="foot">
+    <a href="https://www.orviews.com/lkzx/lkzc/">报名政策解读</a>
+    <a href="https://www.score.gathq.com/">联招分数线查询</a>
+    <a href="https://www.orviews.com/xkzx/xxzy/">真题与模拟卷</a>
+    <a href="https://www.orviews.com/xkzxlkkc/">联考课程</a>
+    <span>© 2026 Orviews Pte Ltd</span>
+  </footer>
+</main>
+<a class="dock" id="dock" href="#res" hidden><span id="dock-t"></span><span>看结果</span></a>
 
-        // 页面加载时添加第一个日期段
-        window.onload = function() {
-            addDateRange();
-        };
+<script>
+(function(){
+"use strict";
+/* ---------- 规则：每年新简章公布后核对这里 ---------- */
+var OFFICIAL = 2026;                                   // 已公布简章的最新年份
+var RULE = { A:{ years:2, need:540 }, B:{ years:5, need:900 } };
 
-        function addDateRange() {
-            rangeCounter++;
-            const dateRangesDiv = document.getElementById('dateRanges');
-            
-            const rangeCard = document.createElement('div');
-            rangeCard.className = 'date-range-card';
-            rangeCard.id = `range-${rangeCounter}`;
-            
-            rangeCard.innerHTML = `
-                <div class="card-header">
-                    <span class="card-title">📅 日期段 ${rangeCounter}</span>
-                    <button class="delete-btn" onclick="deleteRange(${rangeCounter})">🗑️ 删除</button>
-                </div>
-                <div class="date-inputs">
-                    <div class="input-group">
-                        <label for="start-${rangeCounter}">入境日期</label>
-                        <input type="date" id="start-${rangeCounter}" class="start-date">
-                    </div>
-                    <div class="input-group">
-                        <label for="end-${rangeCounter}">出境日期</label>
-                        <input type="date" id="end-${rangeCounter}" class="end-date">
-                    </div>
-                </div>
-                <div class="date-range-result" id="result-${rangeCounter}"></div>
-            `;
-            
-            dateRangesDiv.appendChild(rangeCard);
-            
-            // 隐藏错误和总结果
-            document.getElementById('error').classList.remove('show');
-            document.getElementById('result').classList.remove('show');
-        }
+/* ---------- 日期：一律换算成“第几天”，不受时区和夏令时影响 ---------- */
+var DAY = 864e5;
+function d(y,m,dd){ return Date.UTC(y,m-1,dd)/DAY; }
+function parse(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); if(!m) return null;
+  var n = d(+m[1],+m[2],+m[3]), t = new Date(n*DAY);
+  return +m[1]>=1990 && +m[1]<=2100 && t.getUTCMonth()+1===+m[2] && t.getUTCDate()===+m[3] ? n : null;
+}
+function iso(n){ return new Date(n*DAY).toISOString().slice(0,10); }
+function cn(n){ var t=new Date(n*DAY); return t.getUTCFullYear()+"年"+(t.getUTCMonth()+1)+"月"+t.getUTCDate()+"日"; }
+function today(){ var t=new Date(); return d(t.getFullYear(),t.getMonth()+1,t.getDate()); }
 
-        function deleteRange(id) {
-            const rangeCard = document.getElementById(`range-${id}`);
-            if (rangeCard) {
-                rangeCard.remove();
-            }
-            
-            // 如果没有日期段了，自动添加一个
-            const remainingRanges = document.querySelectorAll('.date-range-card');
-            if (remainingRanges.length === 0) {
-                addDateRange();
-            }
-            
-            // 清除结果
-            document.getElementById('result').classList.remove('show');
-        }
+var $ = function(id){ return document.getElementById(id); };
+var T = today(), y0 = new Date(T*DAY).getUTCFullYear();
+var firstExam = T <= d(y0,3,31) ? y0 : y0+1;
+var S = { exam:firstExam, ch:"A", who:"s", rows:[{a:"",b:"",now:false}] };
+var KEY = "lz-stay-v1";
+try {
+  var old = JSON.parse(localStorage.getItem(KEY));
+  if (old && Array.isArray(old.rows) && old.rows.length){
+    S.rows = old.rows.map(function(r){ return {a:String(r.a||""),b:String(r.b||""),now:!!r.now}; });
+    if (old.exam>=firstExam && old.exam<firstExam+3) S.exam = old.exam;
+    if (RULE[old.ch]) S.ch = old.ch;
+    if (old.who==="p") S.who = "p";
+  }
+} catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
-        function calculateTotalDays() {
-            const errorDiv = document.getElementById('error');
-            const resultDiv = document.getElementById('result');
-            
-            // 清除之前的错误和结果
-            errorDiv.classList.remove('show');
-            resultDiv.classList.remove('show');
-            
-            const ranges = document.querySelectorAll('.date-range-card');
-            let totalDays = 0;
-            let validRanges = 0;
-            let details = [];
-            
-            ranges.forEach((range, index) => {
-                const rangeId = range.id.split('-')[1];
-                const startInput = document.getElementById(`start-${rangeId}`);
-                const endInput = document.getElementById(`end-${rangeId}`);
-                const resultSpan = document.getElementById(`result-${rangeId}`);
-                
-                // 隐藏之前的结果
-                resultSpan.classList.remove('show');
-                
-                if (startInput.value && endInput.value) {
-                    const start = new Date(startInput.value);
-                    const end = new Date(endInput.value);
-                    
-                    if (end < start) {
-                        errorDiv.textContent = `日期段 ${index + 1}: 出境日期不能早于入境日期`;
-                        errorDiv.classList.add('show');
-                        return;
-                    }
-                    
-                    const timeDiff = end - start;
-                    const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) + 1; // +1 包含首尾两天
-                    
-                    totalDays += daysDiff;
-                    validRanges++;
-                    
-                    // 显示单个日期段的结果
-                    resultSpan.textContent = `停留 ${daysDiff} 天`;
-                    resultSpan.classList.add('show');
-                    
-                    details.push(`第 ${index + 1} 段: ${daysDiff} 天`);
-                }
-            });
-            
-            if (validRanges === 0) {
-                errorDiv.textContent = '请至少填写一个完整的日期段';
-                errorDiv.classList.add('show');
-                return;
-            }
-            
-            // 显示总结果
-            document.getElementById('totalDays').textContent = totalDays;
-            
-            // 显示详细信息
-            const weeks = Math.floor(totalDays / 7);
-            const remainingDays = totalDays % 7;
-            const months = Math.floor(totalDays / 30);
-            const years = Math.floor(totalDays / 365);
-            
-            let detailText = `共 ${validRanges} 段停留记录<br>`;
-            
-            if (years > 0) {
-                detailText += `约 ${years} 年 `;
-            }
-            if (months > 0 && years === 0) {
-                detailText += `约 ${months} 个月 `;
-            }
-            if (weeks > 0) {
-                detailText += `${weeks} 周`;
-                if (remainingDays > 0) {
-                    detailText += ` ${remainingDays} 天`;
-                }
-            }
-            
-            document.getElementById('resultDetail').innerHTML = detailText;
-            resultDiv.classList.add('show');
-        }
+/* ---------- 计算 ---------- */
+function windows(){
+  var y=S.exam, n=RULE[S.ch].years, out=[];
+  if (S.who==="s") out.push({ name:"报名前"+n+"年", from:d(y-n,4,1), to:d(y,3,31) });
+  out.push({ name:(n===2?"连续两个":"连续五个")+"自然年", from:d(y-n,1,1), to:d(y-1,12,31) });
+  return out;
+}
+function merge(list){                                   // 合并重叠与相邻的时间段
+  var s = list.slice().sort(function(x,y){ return x[0]-y[0]; }), out=[];
+  s.forEach(function(r){
+    var l=out[out.length-1];
+    if (l && r[0]<=l[1]+1) l[1]=Math.max(l[1],r[1]); else out.push([r[0],r[1]]);
+  });
+  return out;
+}
+function count(segs,from,to){
+  return segs.reduce(function(n,s){ return n+Math.max(0,Math.min(s[1],to)-Math.max(s[0],from)+1); },0);
+}
+function calc(){
+  var ok=[], noEnd=[], bad=0, raw=0, R=RULE[S.ch];
+  S.rows.forEach(function(r){
+    var a=parse(r.a), b=r.now?T:parse(r.b);
+    if (a==null||b==null) return;
+    if (b<a){ bad++; return; }
+    ok.push([a,b]); raw+=b-a+1;
+    if (r.now) noEnd.push([a,b]); else if (b>a) noEnd.push([a,b-1]);
+  });
+  var segs=merge(ok), strict=merge(noEnd);
+  var ws=windows().map(function(w){
+    var got=count(segs,w.from,w.to), past=count(segs,w.from,Math.min(w.to,T));
+    var f=Math.max(T+1,w.from), left=Math.max(0,w.to-f+1);
+    return { name:w.name, from:w.from, to:w.to, got:got, past:past, lack:Math.max(0,R.need-got),
+             strict:count(strict,w.from,w.to), free:left-(left?count(segs,f,w.to):0), segs:segs };
+  });
+  return { bad:bad, any:ok.length>0, overlap:raw-count(segs,-1e6,1e6), need:R.need, ws:ws };
+}
 
-        function resetAll() {
-            // 清除所有日期段
-            const dateRangesDiv = document.getElementById('dateRanges');
-            dateRangesDiv.innerHTML = '';
-            
-            // 重置计数器
-            rangeCounter = 0;
-            
-            // 添加第一个日期段
-            addDateRange();
-            
-            // 清除错误和结果
-            document.getElementById('error').classList.remove('show');
-            document.getElementById('result').classList.remove('show');
-        }
+/* ---------- 输入区 ---------- */
+function rowHTML(r,i){
+  return '<li class="row" data-i="'+i+'">'+
+    '<label class="f">到达住在国<input type="date" data-k="a" min="1990-01-01" max="2100-12-31" value="'+r.a+'"></label>'+
+    (r.now?'<div class="f"><span style="font-size:13.5px;color:var(--ink-2)">离开住在国</span><div class="now">至今</div></div>'
+          :'<label class="f">离开住在国<input type="date" data-k="b" min="1990-01-01" max="2100-12-31" value="'+r.b+'"></label>')+
+    '<div class="days"></div>'+
+    '<button type="button" class="del" aria-label="删除第'+(i+1)+'段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
+    '<label class="still"><input type="checkbox" data-k="now"'+(r.now?" checked":"")+'>现在还住在那里</label>'+
+    '<p class="err" role="alert" hidden></p></li>';
+}
+function drawRows(){ $("rows").innerHTML=S.rows.map(rowHTML).join(""); marks(); }
+function marks(){
+  Array.prototype.forEach.call($("rows").children,function(li){
+    var r=S.rows[+li.dataset.i], a=parse(r.a), b=r.now?T:parse(r.b), e=li.querySelector(".err"), msg="";
+    if (a!=null&&b!=null&&b<a) msg = r.now ? "到达日期在今天之后，请取消勾选并填写离开日期。" : "离开日期早于到达日期，请检查。";
+    li.classList.toggle("bad",!!msg); e.textContent=msg; e.hidden=!msg;
+    li.querySelector(".days").innerHTML = a!=null&&b!=null&&!msg ? "<b>"+(b-a+1)+"</b>天" : "";
+  });
+}
 
-        // 按回车键计算
-        document.addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') {
-                calculateTotalDays();
-            }
-        });
-    </script>
+/* ---------- 结果区 ---------- */
+function bar(w){
+  var len=w.to-w.from+1, pc=function(x){ return Math.max(0,Math.min(100,x/len*100)).toFixed(3); }, h="";
+  w.segs.forEach(function(s){
+    var a=Math.max(s[0],w.from), b=Math.min(s[1],w.to); if (b<a) return;
+    var cut=Math.min(b,T);
+    if (a<=cut) h+='<i style="left:'+pc(a-w.from)+'%;width:'+pc(cut-a+1)+'%"></i>';
+    if (b>T){ var p=Math.max(a,T+1); h+='<i class="plan" style="left:'+pc(p-w.from)+'%;width:'+pc(b-p+1)+'%"></i>'; }
+  });
+  var inWin=T>=w.from&&T<=w.to, tp=+pc(T-w.from); if (inWin) h+='<u style="left:'+tp+'%"></u>';
+  var t="", y1=new Date(w.from*DAY).getUTCFullYear(), y2=new Date(w.to*DAY).getUTCFullYear();
+  for (var y=y1;y<=y2;y++){
+    var x=+pc(Math.max(d(y,1,1),w.from)-w.from);
+    if (x<=90 && !(inWin && tp>x-9 && tp<x+11)) t+='<span style="left:'+x+'%">'+y+'</span>';
+  }
+  if (inWin) t+='<span class="t" style="'+(tp>95?'right:0':tp<4?'left:0':'left:'+tp+'%;transform:translateX(-50%)')+'">今天</span>';
+  return '<div class="bar" aria-hidden="true">'+h+'</div><div class="tick" aria-hidden="true">'+t+'</div>';
+}
+function verdict(r){
+  var who=S.who==="s"?"考生本人":"父母一方";
+  if (r.bad) return ["有日期填反了","先把标红的那一段改正，再看结果。"];
+  if (!r.any) return ["填好日期，这里就有结果",S.exam+"年联考看下面"+(r.ws.length>1?"两段时间，每段":"这段时间，")+"都要住满"+r.need+"天。"];
+  var lack=Math.max.apply(null,r.ws.map(function(w){return w.lack;}));
+  if (!lack){
+    var plan=r.ws.some(function(w){return w.past<r.need;});
+    return plan ? ["按计划住下去，天数够了",who+"的天数含今天之后的计划，请按实际出入境日期更新。"]
+                : ["天数已经够了",who+"的居住天数达到"+r.need+"天的要求。"];
+  }
+  if (r.ws.some(function(w){return w.lack>w.free;}))
+    return ["按已填日期，"+S.exam+"年还不够","就算从现在一直住到截止日，也不满"+r.need+"天。以前住过的日子如果没填完，请补上；都填完了，可以换到下一年看看。"];
+  return ["还差"+lack+"天","在截止日期前补上就能达到"+r.need+"天。"];
+}
+function notes(r){
+  var n=[];
+  if (r.bad||!r.any) { if (S.exam>OFFICIAL) n.push(S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。"); return n; }
+  if (r.ws.some(function(w){return !w.lack&&w.strict<r.need;})) n.push("天数刚好在线上：如果不算离开当天，就不到"+r.need+"天。建议多住几天留出余量。");
+  if (r.overlap>0) n.push("有"+r.overlap+"天重复填写，只算了一次。");
+  if (S.who==="p"&&r.ws[0].lack) n.push("父母的自然年区间，各报名点的认定可能不同，不够时请先咨询。");
+  if (S.exam>OFFICIAL) n.push(S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。");
+  if (S.ch==="B") n.push("除了天数，还要有连续5年以上的合法居留身份。");
+  n.push("天数够了不等于一定能报名，国籍、学历和居留证明同样要审核。");
+  return n;
+}
+function side(w,need){
+  if (!w.lack) return '<em class="ok">已够'+(w.got>need?"，多"+(w.got-need)+"天":"")+'</em>';
+  return w.lack>w.free ? '<em>差'+w.lack+'天，只剩'+w.free+'天</em>' : '<em>还差'+w.lack+'天</em>';
+}
+function draw(){
+  var r=calc(), v=verdict(r), live=r.any&&!r.bad;
+  $("r-h").textContent=v[0]; $("r-s").textContent=v[1];
+  $("r-w").innerHTML=r.ws.map(function(w){
+    return '<div class="win"><h3>'+w.name+'</h3><p class="rg">'+cn(w.from)+"至"+cn(w.to)+'</p>'+
+      (live?'<div class="num"><b>'+w.got+'</b><span>/ '+r.need+'天</span>'+side(w,r.need)+'</div>':"")+
+      bar(live?w:{from:w.from,to:w.to,segs:[]})+'</div>';
+  }).join("");
+  $("r-k").hidden=!live;
+  document.querySelector(".k2").hidden=!r.ws.some(function(w){return w.got>w.past;});
+  $("r-n").innerHTML=notes(r).map(function(t){return '<p class="say">'+t+'</p>';}).join("").replace('<p class="say">天数刚好','<p class="warn">天数刚好');
+  $("r-a").hidden=!live;
+  isLive=live; dock();
+  if (live){ var m=r.ws.reduce(function(a,b){return b.got<a.got?b:a;}); $("dock-t").innerHTML="<b>"+m.got+"</b> / "+r.need+"天"; }
+  save();
+}
+var isLive=false, seen=false;                            // 结果区已在屏幕上时，收起手机底部条
+function dock(){ $("dock").hidden=!isLive||seen; document.body.classList.toggle("docked",isLive); }
+if (window.IntersectionObserver) new IntersectionObserver(function(e){ seen=e[0].isIntersecting; dock(); },{rootMargin:"0px 0px -120px 0px"}).observe($("res"));
+function summary(){
+  var r=calc(), v=verdict(r), L=["华侨生联考居留时间（"+S.exam+"年，"+(S.who==="s"?"考生本人":"父母一方")+"，"+(S.ch==="A"?"长期或永久居留权":"合法居留满5年")+"）",v[0]+"。"];
+  r.ws.forEach(function(w){ L.push(w.name+" "+iso(w.from)+" 至 "+iso(w.to)+"："+w.got+" / "+r.need+"天"); });
+  L.push("居住时间：");
+  S.rows.forEach(function(x){ if(parse(x.a)!=null&&(x.now||parse(x.b)!=null)) L.push(x.a+" 至 "+(x.now?"今（"+iso(T)+"）":x.b)); });
+  L.push("计算工具：https://time.gathq.com/");
+  return L.join("\n");
+}
+
+/* ---------- 事件 ---------- */
+$("years").innerHTML=[0,1,2].map(function(k){ var y=firstExam+k; return '<label><input type="radio" name="exam" value="'+y+'"><span>'+y+'年</span></label>'; }).join("");
+document.querySelectorAll("#setup input").forEach(function(i){
+  i.checked = String(S[i.name])===i.value;
+  i.addEventListener("change",function(){ S[i.name]=i.name==="exam"?+i.value:i.value; draw(); });
+});
+$("setup").addEventListener("submit",function(e){ e.preventDefault(); });
+function edit(e){
+  var li=e.target.closest(".row"), k=e.target.dataset.k; if(!li||!k) return;
+  var i=+li.dataset.i, r=S.rows[i];
+  if (k==="now"){ if (e.type!=="change") return; r.now=e.target.checked; drawRows(); $("rows").children[i].querySelector('[data-k="now"]').focus(); }
+  else { r[k]=e.target.value; marks(); }
+  draw();
+}
+$("rows").addEventListener("input",edit); $("rows").addEventListener("change",edit);
+$("rows").addEventListener("click",function(e){
+  var b=e.target.closest(".del"); if(!b) return;
+  S.rows.splice(+b.closest(".row").dataset.i,1); if(!S.rows.length) S.rows=[{a:"",b:"",now:false}];
+  drawRows(); draw(); $("add").focus();
+});
+$("add").addEventListener("click",function(){
+  S.rows.push({a:"",b:"",now:false}); drawRows(); draw();
+  $("rows").lastElementChild.querySelector("input").focus();
+});
+$("clear").addEventListener("click",function(){ if(calc().any&&!confirm("清空所有日期？")) return; S.rows=[{a:"",b:"",now:false}]; drawRows(); draw(); });
+$("paste-open").addEventListener("click",function(){ var p=$("paste"); p.hidden=!p.hidden; this.setAttribute("aria-expanded",String(!p.hidden)); if(!p.hidden) $("paste-t").focus(); });
+$("paste-go").addEventListener("click",function(){
+  var add=[], fail=[];
+  $("paste-t").value.split(/\n/).forEach(function(line,i){
+    if(!line.trim()) return;
+    var ds=(line.match(/\d{4}\s*[-\/.年]\s*\d{1,2}\s*[-\/.月]\s*\d{1,2}|(?:19|20)\d{6}(?!\d)/g)||[]).map(function(x){
+      var p=/^\d{8}$/.test(x)?[x.slice(0,4),x.slice(4,6),x.slice(6)]:x.match(/\d+/g);
+      var s=p[0]+"-"+("0"+p[1]).slice(-2)+"-"+("0"+p[2]).slice(-2); return parse(s)==null?null:s;
+    });
+    var now=/至今|现在|目前/.test(line);
+    if (ds.indexOf(null)>=0||!(ds.length===2||(ds.length===1&&now))){ fail.push(i+1); return; }
+    add.push({a:ds[0],b:ds[1]||"",now:ds.length===1});
+  });
+  if (add.length){ S.rows=S.rows.filter(function(r){return r.a||r.b;}).concat(add); drawRows(); draw(); }
+  $("paste-m").textContent=(add.length?"已加入"+add.length+"段。":"")+(fail.length?"第"+fail.join("、")+"行没有识别出到达和离开两个日期，请检查。":add.length?"":"请先粘贴日期。");
+  if (add.length&&!fail.length) $("paste-t").value="";
+});
+$("copy").addEventListener("click",function(){
+  var b=this, t=summary(), done=function(ok){ b.textContent=ok?"已复制":"复制失败，请截图"; setTimeout(function(){ b.textContent="复制结果"; },2000); };
+  var old=function(){ var a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); done(ok); };
+  if (navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){done(true);},old); else old();
+});
+$("print").addEventListener("click",function(){ window.print(); });
+drawRows(); draw();
+})();
+</script>
 </body>
 </html>
-
