@@ -38,7 +38,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
@@ -54,7 +54,7 @@ h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,46px);line-height:1.25;fo
 .sub{margin-top:12px;color:var(--on-2);font-size:17px;max-width:34em}
 
 /* 设置 */
-.setup{background:var(--card);border-radius:14px;margin-top:-64px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr auto;gap:18px 36px;box-shadow:0 14px 40px rgba(18,63,49,.13)}
+.setup{background:var(--card);border-radius:14px;margin-top:-64px;padding:22px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 30px;box-shadow:0 14px 40px rgba(18,63,49,.13)}
 .setup legend,.setup .lbl{font-size:14px;color:var(--ink-2);margin-bottom:8px}
 .setup fieldset{border:0;min-width:0}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -63,6 +63,10 @@ h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,46px);line-height:1.25;fo
 .seg span{display:block;padding:9px 16px;border:1px solid var(--rule);border-radius:8px;font-size:15px;white-space:nowrap}
 .seg label:hover span{border-color:var(--green-2)}
 .seg input:checked+span{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+#far{appearance:none;-webkit-appearance:none;height:45px;padding:0 34px 0 16px;border:1px solid var(--rule);border-radius:8px;font-size:15px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2356625c' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center}
+#far:hover{border-color:var(--green-2)}
+#far.on{background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");border-color:var(--green);color:#fff;font-weight:600}
+#far option{background:#fff;color:var(--ink);font-weight:400}
 .seg input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px}
 
 /* 主体 */
@@ -103,6 +107,9 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
 .res{position:sticky;top:20px;background:var(--green);color:var(--on);border-radius:16px;padding:28px 28px 24px}
 .res h2{font-size:28px;line-height:1.35}
 .res .say{margin-top:8px;color:var(--on-2);font-size:15.5px}
+.plan-by{margin-top:18px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.09);font-size:15px}
+.plan-by b{display:block;font-family:var(--serif);font-size:23px;line-height:1.4;color:var(--brass)}
+.plan-by small{display:block;margin-top:4px;font-size:14px;color:var(--on-2)}
 .win{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.17)}
 .win h3{font-size:15px;font-weight:600}
 .win .rg{color:var(--on-2);font-size:14px}
@@ -144,7 +151,7 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
 /* 手机底部结果条 */
 .dock{display:none}
 @media (max-width:900px){
-  .setup{grid-template-columns:1fr}
+  .setup{flex-direction:column}
   .main,.know{grid-template-columns:minmax(0,1fr)}
   .res{position:static;scroll-margin-top:12px}
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--green);color:var(--on);text-decoration:none;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(18,63,49,.25);font-size:15px}
@@ -189,7 +196,7 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
 
 <main class="wrap">
   <form class="setup" id="setup">
-    <fieldset><legend>参加哪一年的联考</legend><div class="seg" id="years"></div></fieldset>
+    <fieldset><legend>参加哪一年的联考</legend><div class="seg"><div class="seg" id="years"></div><select id="far" aria-label="选择更远的年份"></select></div></fieldset>
     <fieldset><legend>在住在国的居留身份</legend><div class="seg">
       <label><input type="radio" name="ch" value="A" checked><span>长期或永久居留权</span></label>
       <label><input type="radio" name="ch" value="B"><span>合法居留满5年</span></label>
@@ -223,8 +230,9 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
     <section class="res" id="res" aria-labelledby="r-h">
       <h2 id="r-h" aria-live="polite"></h2>
       <p class="say" id="r-s"></p>
+      <p class="plan-by" id="r-p" hidden></p>
       <div id="r-w"></div>
-      <div class="key" id="r-k" hidden><span>已住</span><span class="k2">计划中</span><span class="k3">今天</span></div>
+      <div class="key" id="r-k" hidden><span class="k1">已住</span><span class="k2">计划中</span><span class="k3">今天</span></div>
       <div id="r-n"></div>
       <div class="acts" id="r-a" hidden>
         <a class="btn" href="https://work.weixin.qq.com/ca/cawcde71b42a1ca465" target="_blank" rel="noopener">请老师帮忙核对</a>
@@ -248,6 +256,8 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
       <p>不用。计算器会比较每一组连续的自然年，自动选出天数最多的一段。</p>
       <h3>一定要连续住满吗？</h3>
       <p>天数是累计的，中途可以离开，把每段居住时间加起来即可。合法居留身份则要保持连续。</p>
+      <h3>打算几年后再考，怎么规划？</h3>
+      <p>先选考试年份，计算器会给出最晚开始居住的日期。也可以把将来的行程填进去，未来的日子会用斜纹标出，算作计划。规则每年都可能调整，建议留出余量。</p>
       <h3>到达和离开当天算不算？</h3>
       <p>简章没有写明。计算器把到达和离开当天都算作居住日；如果不算离开当天就不够，会特别提醒你。天数刚好在线上时，建议多住几天留出余量。</p>
       <h3>在国外留学的时间算吗？</h3>
@@ -286,14 +296,14 @@ function today(){ var t=new Date(); return d(t.getFullYear(),t.getMonth()+1,t.ge
 
 var $ = function(id){ return document.getElementById(id); };
 var T = today(), y0 = new Date(T*DAY).getUTCFullYear();
-var firstExam = T <= d(y0,3,31) ? y0 : y0+1;
+var firstExam = T <= d(y0,3,31) ? y0 : y0+1, NEAR = 3, LAST = firstExam+20;
 var S = { exam:firstExam, ch:"A", who:"s", rows:[{a:"",b:"",now:false}] };
 var KEY = "lz-stay-v1";
 try {
   var old = JSON.parse(localStorage.getItem(KEY));
   if (old && Array.isArray(old.rows) && old.rows.length){
     S.rows = old.rows.map(function(r){ return {a:String(r.a||""),b:String(r.b||""),now:!!r.now}; });
-    if (old.exam>=firstExam && old.exam<firstExam+3) S.exam = old.exam;
+    if (old.exam>=firstExam && old.exam<=LAST) S.exam = old.exam;
     if (RULE[old.ch]) S.ch = old.ch;
     if (old.who==="p") S.who = "p";
   }
@@ -342,8 +352,21 @@ function calc(){
     }
   }
   ws.push(best);
+  /* 规划：从某天起一直住到截止日，两个标准都够的最晚一天（起点越早天数越多，可以二分查找） */
+  var end=S.who==="s"?d(y,3,31):d(y-1,12,31), start=null;
+  function enough(x){
+    var m=merge(segs.concat([[x,end]])), n=R.years, e;
+    if (S.who==="s" && count(m,d(y-n,4,1),end)<R.need) return false;
+    for (e=y-1;e>=new Date(m[0][0]*DAY).getUTCFullYear();e--) if (count(m,d(e-n+1,1,1),d(e,12,31))>=R.need) return true;
+    return false;
+  }
+  if (ws.some(function(w){return w.lack;}) && T+1<=end && enough(T+1)){
+    var lo=T+1, hi=end;
+    while (lo<hi){ var mid=Math.ceil((lo+hi)/2); if (enough(mid)) lo=mid; else hi=mid-1; }
+    start=lo;
+  }
   var sum=count(segs,-1e6,1e6);
-  return { bad:bad, any:ok.length>0, sum:sum, overlap:raw-sum, need:R.need, ws:ws };
+  return { bad:bad, start:start, end:end, any:ok.length>0, sum:sum, overlap:raw-sum, need:R.need, ws:ws };
 }
 
 /* ---------- 输入区 ---------- */
@@ -401,10 +424,11 @@ function verdict(r){
 }
 function notes(r){
   var n=[];
-  if (r.bad||!r.any) { if (S.exam>OFFICIAL) n.push(S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。"); return n; }
+  var future = S.exam>OFFICIAL+1 ? "离"+S.exam+"年还早，规则可能调整，这里按"+OFFICIAL+"年简章推算。" : S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。";
+  if (r.bad||!r.any) { if (S.exam>OFFICIAL) n.push(future); return n; }
   if (r.ws.some(function(w){return !w.lack&&w.strict<r.need;})) n.push("天数刚好在线上：如果不算离开当天，就不到"+r.need+"天。建议多住几天留出余量。");
   if (r.overlap>0) n.push("有"+r.overlap+"天重复填写，只算了一次。");
-  if (S.exam>OFFICIAL) n.push(S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。");
+  if (S.exam>OFFICIAL) n.push(future);
   if (S.ch==="B") n.push("除了天数，还要有连续5年以上的合法居留身份。");
   n.push("天数够了不等于一定能报名，国籍、学历和居留证明同样要审核。");
   return n;
@@ -422,7 +446,11 @@ function draw(){
       bar(live?w:{from:w.from,to:w.to,segs:[]})+'</div>';
   }).join("");
   $("total").hidden=!live; $("total").innerHTML="以上时间段合计<b>"+r.sum+"</b>天";
+  $("r-p").hidden=r.bad>0||r.start==null;
+  if (r.start!=null) $("r-p").innerHTML="最晚开始居住的日期<b>"+cn(r.start)+"</b>从这天起一直住到"+cn(r.end)+"，天数才够。中途离开就要更早开始。<small>这里只算天数。"+(S.ch==="A"?"长期或永久居留权":"合法居留身份要连续满5年，")+(S.ch==="A"?"通常要更早办好。":"需要更早取得。")+"</small>";
   $("r-k").hidden=!live;
+  document.querySelector(".k3").hidden=!r.ws.some(function(w){return T>=w.from&&T<=w.to;});
+  document.querySelector(".k1").hidden=!r.ws.some(function(w){return w.past;});
   document.querySelector(".k2").hidden=!r.ws.some(function(w){return w.got>w.past;});
   $("r-n").innerHTML=notes(r).map(function(t){return '<p class="say">'+t+'</p>';}).join("").replace('<p class="say">天数刚好','<p class="warn">天数刚好');
   $("r-a").hidden=!live;
@@ -436,6 +464,7 @@ if (window.IntersectionObserver) new IntersectionObserver(function(e){ seen=e[0]
 function summary(){
   var r=calc(), v=verdict(r), L=["华侨生联考居留时间（"+S.exam+"年，"+(S.who==="s"?"考生本人":"父母一方")+"，"+(S.ch==="A"?"长期或永久居留权":"合法居留满5年")+"）",v[0]+"。"];
   r.ws.forEach(function(w){ L.push(w.name+" "+iso(w.from)+" 至 "+iso(w.to)+"："+w.got+" / "+r.need+"天"); });
+  if (r.start!=null) L.push("最晚开始居住："+iso(r.start)+"，并一直住到 "+iso(r.end));
   L.push("全部时间段合计："+r.sum+"天");
   L.push("居住时间：");
   S.rows.forEach(function(x){ if(parse(x.a)!=null&&(x.now||parse(x.b)!=null)) L.push(x.a+" 至 "+(x.now?"今（"+iso(T)+"）":x.b)); });
@@ -444,11 +473,18 @@ function summary(){
 }
 
 /* ---------- 事件 ---------- */
+$("far").innerHTML='<option value="">更远的年份</option>'+Array.from({length:LAST-firstExam-NEAR+1},function(_,k){ var y=firstExam+NEAR+k; return '<option value="'+y+'">'+y+'年</option>'; }).join("");
+function syncFar(){ var on=S.exam>=firstExam+NEAR; $("far").value=on?String(S.exam):""; $("far").classList.toggle("on",on); }
+$("far").addEventListener("change",function(){
+  if (!this.value){ syncFar(); return; }
+  S.exam=+this.value; document.querySelectorAll('input[name="exam"]').forEach(function(i){ i.checked=false; }); syncFar(); draw();
+});
 $("years").innerHTML=[0,1,2].map(function(k){ var y=firstExam+k; return '<label><input type="radio" name="exam" value="'+y+'"><span>'+y+'年</span></label>'; }).join("");
 document.querySelectorAll("#setup input").forEach(function(i){
   i.checked = String(S[i.name])===i.value;
-  i.addEventListener("change",function(){ S[i.name]=i.name==="exam"?+i.value:i.value; draw(); });
+  i.addEventListener("change",function(){ S[i.name]=i.name==="exam"?+i.value:i.value; syncFar(); draw(); });
 });
+syncFar();
 $("setup").addEventListener("submit",function(e){ e.preventDefault(); });
 function edit(e){
   var li=e.target.closest(".row"), k=e.target.dataset.k; if(!li||!k) return;
