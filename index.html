@@ -6,7 +6,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#123f31">
 <title>华侨生联考居留时间计算器_540天/900天在线计算 - 景于行</title>
-<meta name="description" content="华侨生联考居留时间计算器：选择考试年份和居留身份，填写出入境日期，自动按报名前2年或5年的区间累计天数，判断是否满足18个月（540天）或30个月（900天）的居留要求。免费使用，数据不上传。">
+<meta name="description" content="华侨生联考居留时间计算器：选择考试年份和居留身份，填写出入境日期，按报名前2年（5年）和任意连续自然年两个标准累计天数，判断是否满足18个月（540天）或30个月（900天）的居留要求。免费使用，数据不上传。">
 <link rel="canonical" href="https://time.gathq.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="景于行">
@@ -95,6 +95,8 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
 .paste label{font-weight:600;font-size:15.5px}
 .paste textarea{width:100%;min-height:120px;margin-top:10px;padding:12px;border:1px solid var(--field);border-radius:8px;resize:vertical;font-size:16px}
 .msg{font-size:14.5px;margin-top:10px;color:var(--ink-2)}
+.total{margin-top:18px;font-size:16px}
+.total b{font-size:22px;color:var(--green);margin:0 3px}
 .priv{margin-top:16px;font-size:14px;color:var(--ink-2)}
 
 /* 结果 */
@@ -181,7 +183,7 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
   <div class="wrap">
     <div class="brand"><a href="https://www.orviews.com/">景于行</a><a href="https://www.score.gathq.com/">联招分数线查询</a></div>
     <h1>华侨生联考居留时间计算器</h1>
-    <p class="sub">填上每次出入境的日期，就能看到在报名认可的时间段里住满了多少天，离540天或900天还差多少。</p>
+    <p class="sub">填上每次出入境的日期，按报名的两个标准分别累计，看看540天或900天的要求够不够。</p>
   </div>
 </header>
 
@@ -214,6 +216,7 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
         <div class="acts"><button type="button" class="btn" id="paste-go">加入这些日期</button></div>
         <p class="msg" id="paste-m" role="status"></p>
       </div>
+      <p class="total" id="total" hidden></p>
       <p class="priv">日期只保存在你自己的浏览器里，不会上传。</p>
     </section>
 
@@ -239,8 +242,10 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.35}
     <div class="qa">
       <h3>540天和900天分别适用于谁？</h3>
       <p>考生本人和父母一方都有住在国长期或永久居留权的，两年内要累计住满18个月，也就是540天。没有长期或永久居留权、但已连续5年以上合法居留的，五年内要累计住满30个月，也就是900天。简章规定1个月按30天计算。</p>
-      <h3>为什么考生要看两个时间段？</h3>
-      <p>简章有两处要求：一处按连续的自然年计算，考生和父母一方都要满足；另一处是“报名前2年”或“报名前5年”，只针对考生本人。以2026年联考为例，报名前2年指2024年4月1日至2026年3月31日。计算器会把两段都算出来。</p>
+      <h3>考生为什么要满足两个标准？</h3>
+      <p>第一个标准是报名前2年（或5年）内住满规定天数，只针对考生本人。以2026年联考为例，报名前2年指2024年4月1日至2026年3月31日。第二个标准是在任意连续两个（或五个）自然年内住满规定天数，考生本人和父母一方都要满足，自然年从1月1日算到12月31日。考生本人两个标准缺一不可。</p>
+      <h3>自然年要自己挑吗？</h3>
+      <p>不用。计算器会比较每一组连续的自然年，自动选出天数最多的一段。</p>
       <h3>一定要连续住满吗？</h3>
       <p>天数是累计的，中途可以离开，把每段居住时间加起来即可。合法居留身份则要保持连续。</p>
       <h3>到达和离开当天算不算？</h3>
@@ -296,12 +301,10 @@ try {
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* ---------- 计算 ---------- */
-function windows(){
-  var y=S.exam, n=RULE[S.ch].years, out=[];
-  if (S.who==="s") out.push({ name:"报名前"+n+"年", from:d(y-n,4,1), to:d(y,3,31) });
-  out.push({ name:(n===2?"连续两个":"连续五个")+"自然年", from:d(y-n,1,1), to:d(y-1,12,31) });
-  return out;
-}
+/* 双重标准：
+   一、报名前2年（5年），固定区间，只要求考生本人；
+   二、任意连续两个（五个）自然年，考生本人和父母一方都要求。逐段比较，取最有利的一段。 */
+function natural(y){ var n=RULE[S.ch].years; return { name:"任意连续"+(n===2?"两个":"五个")+"自然年", any:true, from:d(y-n+1,1,1), to:d(y,12,31) }; }
 function merge(list){                                   // 合并重叠与相邻的时间段
   var s = list.slice().sort(function(x,y){ return x[0]-y[0]; }), out=[];
   s.forEach(function(r){
@@ -323,13 +326,24 @@ function calc(){
     if (r.now) noEnd.push([a,b]); else if (b>a) noEnd.push([a,b-1]);
   });
   var segs=merge(ok), strict=merge(noEnd);
-  var ws=windows().map(function(w){
-    var got=count(segs,w.from,w.to), past=count(segs,w.from,Math.min(w.to,T));
+  function fill(w){
     var f=Math.max(T+1,w.from), left=Math.max(0,w.to-f+1);
-    return { name:w.name, from:w.from, to:w.to, got:got, past:past, lack:Math.max(0,R.need-got),
-             strict:count(strict,w.from,w.to), free:left-(left?count(segs,f,w.to):0), segs:segs };
-  });
-  return { bad:bad, any:ok.length>0, overlap:raw-count(segs,-1e6,1e6), need:R.need, ws:ws };
+    w.got=count(segs,w.from,w.to); w.past=count(segs,w.from,Math.min(w.to,T)); w.lack=Math.max(0,R.need-w.got);
+    w.strict=count(strict,w.from,w.to); w.free=left-(left?count(segs,f,w.to):0); w.segs=segs;
+    return w;
+  }
+  var ws=[], y=S.exam, best=fill(natural(y-1));
+  if (S.who==="s") ws.push(fill({ name:"报名前"+R.years+"年", from:d(y-R.years,4,1), to:d(y,3,31) }));
+  if (segs.length){
+    var first=new Date(segs[0][0]*DAY).getUTCFullYear();
+    for (var e=y-2;e>=first;e--){
+      var w=fill(natural(e)), can=w.lack<=w.free, bestCan=best.lack<=best.free;
+      if (can!==bestCan ? can : w.got>best.got) best=w;      // 天数相同时取较近的一段
+    }
+  }
+  ws.push(best);
+  var sum=count(segs,-1e6,1e6);
+  return { bad:bad, any:ok.length>0, sum:sum, overlap:raw-sum, need:R.need, ws:ws };
 }
 
 /* ---------- 输入区 ---------- */
@@ -374,23 +388,22 @@ function bar(w){
 function verdict(r){
   var who=S.who==="s"?"考生本人":"父母一方";
   if (r.bad) return ["有日期填反了","先把标红的那一段改正，再看结果。"];
-  if (!r.any) return ["填好日期，这里就有结果",S.exam+"年联考看下面"+(r.ws.length>1?"两段时间，每段":"这段时间，")+"都要住满"+r.need+"天。"];
+  if (!r.any) return ["填好日期，这里就有结果",(r.ws.length>1?"考生本人要同时满足下面两个标准，每个":"父母一方在任意连续"+(S.ch==="A"?"两个":"五个")+"自然年里，")+"都要住满"+r.need+"天。"];
   var lack=Math.max.apply(null,r.ws.map(function(w){return w.lack;}));
   if (!lack){
     var plan=r.ws.some(function(w){return w.past<r.need;});
     return plan ? ["按计划住下去，天数够了",who+"的天数含今天之后的计划，请按实际出入境日期更新。"]
-                : ["天数已经够了",who+"的居住天数达到"+r.need+"天的要求。"];
+                : ["天数已经够了",r.ws.length>1?"考生本人两个标准都达到"+r.need+"天。":"父母一方达到"+r.need+"天的要求。"];
   }
   if (r.ws.some(function(w){return w.lack>w.free;}))
-    return ["按已填日期，"+S.exam+"年还不够","就算从现在一直住到截止日，也不满"+r.need+"天。以前住过的日子如果没填完，请补上；都填完了，可以换到下一年看看。"];
-  return ["还差"+lack+"天","在截止日期前补上就能达到"+r.need+"天。"];
+    return ["按已填日期，"+S.exam+"年还不够",""+(r.ws.length>1&&r.ws.some(function(w){return !w.lack;})?"两个标准只满足了一个，另一个":"")+"就算从现在一直住到截止日，也不满"+r.need+"天。以前住过的日子如果没填完，请补上；都填完了，可以换到下一年看看。"];
+  return ["还差"+lack+"天",r.ws.length>1&&r.ws.some(function(w){return !w.lack;})?"两个标准已满足一个，另一个补上才算达标。":"在截止日期前补上就能达到"+r.need+"天。"];
 }
 function notes(r){
   var n=[];
   if (r.bad||!r.any) { if (S.exam>OFFICIAL) n.push(S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。"); return n; }
   if (r.ws.some(function(w){return !w.lack&&w.strict<r.need;})) n.push("天数刚好在线上：如果不算离开当天，就不到"+r.need+"天。建议多住几天留出余量。");
   if (r.overlap>0) n.push("有"+r.overlap+"天重复填写，只算了一次。");
-  if (S.who==="p"&&r.ws[0].lack) n.push("父母的自然年区间，各报名点的认定可能不同，不够时请先咨询。");
   if (S.exam>OFFICIAL) n.push(S.exam+"年简章公布前，时间段按"+OFFICIAL+"年简章推算。");
   if (S.ch==="B") n.push("除了天数，还要有连续5年以上的合法居留身份。");
   n.push("天数够了不等于一定能报名，国籍、学历和居留证明同样要审核。");
@@ -404,10 +417,11 @@ function draw(){
   var r=calc(), v=verdict(r), live=r.any&&!r.bad;
   $("r-h").textContent=v[0]; $("r-s").textContent=v[1];
   $("r-w").innerHTML=r.ws.map(function(w){
-    return '<div class="win"><h3>'+w.name+'</h3><p class="rg">'+cn(w.from)+"至"+cn(w.to)+'</p>'+
+    return '<div class="win"><h3>'+w.name+'</h3><p class="rg">'+(live&&w.any?"天数最多的一段：":"")+cn(w.from)+"至"+cn(w.to)+'</p>'+
       (live?'<div class="num"><b>'+w.got+'</b><span>/ '+r.need+'天</span>'+side(w,r.need)+'</div>':"")+
       bar(live?w:{from:w.from,to:w.to,segs:[]})+'</div>';
   }).join("");
+  $("total").hidden=!live; $("total").innerHTML="以上时间段合计<b>"+r.sum+"</b>天";
   $("r-k").hidden=!live;
   document.querySelector(".k2").hidden=!r.ws.some(function(w){return w.got>w.past;});
   $("r-n").innerHTML=notes(r).map(function(t){return '<p class="say">'+t+'</p>';}).join("").replace('<p class="say">天数刚好','<p class="warn">天数刚好');
@@ -422,6 +436,7 @@ if (window.IntersectionObserver) new IntersectionObserver(function(e){ seen=e[0]
 function summary(){
   var r=calc(), v=verdict(r), L=["华侨生联考居留时间（"+S.exam+"年，"+(S.who==="s"?"考生本人":"父母一方")+"，"+(S.ch==="A"?"长期或永久居留权":"合法居留满5年")+"）",v[0]+"。"];
   r.ws.forEach(function(w){ L.push(w.name+" "+iso(w.from)+" 至 "+iso(w.to)+"："+w.got+" / "+r.need+"天"); });
+  L.push("全部时间段合计："+r.sum+"天");
   L.push("居住时间：");
   S.rows.forEach(function(x){ if(parse(x.a)!=null&&(x.now||parse(x.b)!=null)) L.push(x.a+" 至 "+(x.now?"今（"+iso(T)+"）":x.b)); });
   L.push("计算工具：https://time.gathq.com/");
